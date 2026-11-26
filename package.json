@@ -1,0 +1,83 @@
+{
+  "name": "dsh-qq-ui",
+  "version": "1.0.0",
+  "description": "QQ 风格皮肤 for DeepSeek Harness Web：QQ 蓝主色、浅灰聊天底、蓝色发送气泡白字、圆形头像、大圆角柔和界面、明暗双主题。纯 CSS 令牌覆盖，零运行时依赖，不碰会话数据。inspired-by，非腾讯官方。",
+  "type": "module",
+  "main": "lib/index.mjs",
+  "icon": "./assets/icon.svg",
+  "exports": {
+    ".": {
+      "default": "./lib/index.mjs"
+    },
+    "./client": {
+      "default": "./client/client.js"
+    },
+    "./tokens": {
+      "default": "./src/tokens.mjs"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "client",
+    "src",
+    "assets",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/run-all.mjs",
+    "check": "node test/run-all.mjs",
+    "preview": "node scripts/render-preview.mjs",
+    "prepublishOnly": "node scripts/build.mjs && node test/run-all.mjs"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "qq",
+    "theme",
+    "skin",
+    "css-variables"
+  ],
+  "license": "MIT",
+  "author": "JAKE1266 <3051975611@qq.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JAKE1266/dsh-qq-ui.git"
+  },
+  "homepage": "https://github.com/JAKE1266/dsh-qq-ui#readme",
+  "bugs": {
+    "url": "https://github.com/JAKE1266/dsh-qq-ui/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    },
+    "catalog": {
+      "category": "theme",
+      "summary": {
+        "zh": "QQ 风格皮肤：QQ 蓝主色、浅灰聊天底、蓝色发送气泡白字、圆形头像、大圆角柔和界面，明暗双主题，纯 CSS 令牌覆盖。",
+        "en": "A QQ-inspired skin for DSH Web: QQ blue accent, light-gray chat surface, blue send bubbles with white text, round avatars, soft large-radius UI, light/dark themes, pure CSS token overrides."
+      },
+      "capabilities": []
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
